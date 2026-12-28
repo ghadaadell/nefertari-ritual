@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#251409">
+  <title>Discover Your Nefertari Secret</title>
+  <meta name="description" content="Choose a body care ritual, then bring Nefertari’s sweet almond oil from an Egyptian mural into the present.">
+  <link rel="icon" href="assets/seal.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="gsap.min.js" defer></script>
+  <script src="experience.js" defer></script>
+  <script src="ritual.js" defer></script>
+  <link rel="stylesheet" href="gift.css">
+  <script src="gift.js" defer></script>
+</head>
+<body>
+<main>
+  <button id="sound" class="sound" type="button" aria-label="Sound" aria-pressed="true" title="Mute sound">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3z"/>
+      <path class="muted" d="M16 10l5 5m0-5-5 5"/>
+      <path class="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+    </svg>
+  </button>
+  <section class="scene welcome" id="welcome" aria-labelledby="title">
+    <picture>
+      <source media="(orientation:portrait)" srcset="assets/gate.webp">
+      <img class="cover" src="assets/hall.webp" alt="" fetchpriority="high">
+    </picture>
+    <img class="signature" src="assets/logo.webp" alt="Nefertari">
+    <div class="invitation">
+      <h1 id="title" tabindex="-1">Discover your <em>Nefertari secret</em></h1>
+      <div class="ornament" aria-hidden="true"><i></i></div>
+      <p>Three questions. A body care ritual of your own.</p>
+    </div>
+    <button class="primary gold begin" id="start">Begin your journey</button>
+  </section>
+
+  <section class="scene paper quiz" id="quiz" hidden aria-labelledby="question">
+    <div class="art" aria-hidden="true"><img class="cover" id="detail" alt="" src="assets/almond.webp"></div>
+    <div class="sheet">
+      <button class="back" id="back" aria-label="Go back"></button>
+      <img class="mark" src="assets/logo-teal.webp" alt="Nefertari">
+      <div class="questions">
+        <p class="eyebrow" id="count"></p>
+        <div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h2 id="question" tabindex="-1"></h2>
+        <form id="answers" aria-labelledby="question">
+          <div id="choices"></div>
+          <button type="submit" class="primary" id="next" disabled>Continue</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene passage" id="passage" hidden aria-label="The mural and the present">
+    <div class="stage">
+      <img class="cover" src="assets/mural.webp" alt="A figure in a painted Egyptian mural holds out a hand.">
+      <canvas class="offering" width="520" height="304" aria-hidden="true"></canvas>
+      <div class="cover temple-air" aria-hidden="true"></div>
+      <div class="cover now">
+        <img class="cover" src="assets/present.webp" alt="A woman receiving the oil in the present day.">
+      </div>
+      <div class="cover sunlight" aria-hidden="true"></div>
+      <canvas class="cover veil" width="1000" height="1250" aria-hidden="true"></canvas>
+      <div class="contact" aria-hidden="true"></div>
+      <div class="vessel">
+        <img class="flask" src="assets/bottle.webp" alt="Nefertari sweet almond and vanilla body oil">
+        <div class="reflection" aria-hidden="true"></div>
+      </div>
+      <!-- Curves are traced in the 1000 × 940 portrait frame. Only the fingertips overlap the glass. -->
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <defs>
+          <clipPath id="grip" clipPathUnits="objectBoundingBox" transform="scale(.001 .001063829787)">
+            <path d="M90 540 L121 502 Q150 464 158 480 Q167 497 144 526 L90 554 Z
+              M80 555 Q127 518 157 526 C169 530 167 553 146 559 L94 572 Z
+              M79 586 Q111 574 157 582 C172 584 171 613 153 613 L82 615 Z
+              M86 627 Q111 620 149 629 C169 633 161 650 145 653 L88 657 Z
+              M368 702 C337 687 316 669 306 677 C287 699 312 724 365 750 L396 751 Z
+              M136 774 Q144 743 172 756 Q192 753 239 760 Q278 762 335 778 L385 792 L385 851 L133 851 Z"/>
+          </clipPath>
+        </defs>
+      </svg>
+      <canvas class="cover catch" width="1000" height="940" aria-hidden="true"></canvas>
+      <div class="cover fingers" aria-hidden="true"><img class="cover" src="assets/present.webp" alt=""></div>
+    </div>
+    <button class="back light" id="revisit" aria-label="Edit answers"></button>
+    <div class="controls">
+      <h2 tabindex="-1" id="era">Ancient Secrets.</h2>
+      <p id="hint">Slide the bottle left to reveal your ritual.</p>
+      <label class="rail">
+        <input type="range" aria-label="Move the bottle to the present" min="0" max="100" step="1" value="0" dir="rtl">
+      </label>
+      <button class="primary gold" id="show" hidden>View my ritual</button>
+    </div>
+  </section>
+
+  <section class="scene paper result" id="result" hidden aria-labelledby="ritual">
+    <div class="art">
+      <img class="cover" src="assets/plinth.webp" alt="">
+      <div class="aureole" aria-hidden="true"></div>
+      <img class="product" src="assets/bottle.webp" alt="Nefertari sweet almond and vanilla body oil">
+    </div>
+    <div class="sheet">
+      <button class="back" id="return" aria-label="Return to the reveal"></button>
+      <img class="mark" src="assets/logo-teal.webp" alt="Nefertari">
+      <div class="summary">
+        <p class="eyebrow">Your Nefertari ritual</p>
+        <h2 id="ritual" tabindex="-1"></h2>
+        <p class="product-name">Sweet almond &amp; vanilla body oil · 125 ml</p>
+        <ol id="routine"></ol>
+        <div class="result-actions">
+          <button class="primary save" id="save" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            Save my ritual
+          </button>
+          <a class="primary shop" href="https://nefertaribodycare.com/en/sweet-almond-oil-vanilla-oil.html" target="_blank" rel="noopener noreferrer">Shop now</a>
+        </div>
+        <p id="save-feedback" class="feedback" role="status"></p>
+        <button type="button" id="to-gift" aria-expanded="false" aria-controls="gift"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h20v4H2zm2 4v9h16v-9m-8 9V8C-1 8 8-4 12 8c4-12 13 0 0 0"/></svg>Discover the vanilla box</button>
+      </div>
+    </div>
+    <section class="gift" id="gift" hidden data-state="sealed" aria-labelledby="gift-title">
+      <header>
+        <p class="eyebrow">The vanilla collection</p>
+        <h2 id="gift-title" tabindex="-1">There’s more to discover</h2>
+        <p id="gift-intro">Your sweet almond &amp; vanilla oil, now part of a four-piece ritual.</p>
+      </header>
+      <div class="gift-stage">
+        <img class="plate base" src="assets/sealed.webp" alt="Deep teal Nefertari box with a gold lock">
+        <img class="plate tray" src="assets/vanilla.webp" alt="">
+        <img class="plate outside" src="assets/sealed.webp" alt="">
+        <img class="plate lining" src="assets/vanilla.webp" alt="">
+        <div class="letter plate">
+          <img class="plate" src="assets/letter.webp" alt="">
+          <svg class="plate" viewBox="0 0 1536 1024" aria-hidden="true">
+            <g transform="rotate(-4 770 440)" fill="#093b38" font-family="Playfair,Georgia,serif" font-style="italic" text-anchor="middle">
+              <text id="dedication" x="770" y="435" font-size="72"></text>
+              <text x="770" y="504" font-size="53">your secret awaits.</text>
+            </g>
+          </svg>
+        </div>
+        <button id="seal-hit" type="button" aria-label="Personalize your box"></button>
+        <span id="lock" aria-hidden="true"></span>
+        <button type="button" id="gift-key" aria-label="Unlock the box" hidden>
+          <svg viewBox="0 0 410 116" aria-hidden="true">
+            <defs>
+              <linearGradient id="brass" x2="0" y2="1">
+                <stop stop-color="#532003"/><stop offset=".11" stop-color="#b76518"/><stop offset=".24" stop-color="#ffe29d"/><stop offset=".35" stop-color="#fff3b5"/><stop offset=".56" stop-color="#d08626"/><stop offset=".85" stop-color="#803603"/><stop offset="1" stop-color="#4c1d06"/>
+              </linearGradient>
+              <linearGradient id="bevel"><stop stop-color="#482006"/><stop offset=".24" stop-color="#ffda81"/><stop offset=".57" stop-color="#aa5e13"/><stop offset=".82" stop-color="#6b2d03"/><stop offset="1" stop-color="#f7c46d"/></linearGradient>
+            </defs>
+            <g stroke="#703400" stroke-width="2.8" stroke-linejoin="round">
+              <path d="M338 64v33h15V84h17v13h15V64Z" fill="url(#bevel)"/>
+              <rect x="95" y="46" width="303" height="24" rx="6" fill="url(#brass)"/>
+              <path d="M88 6h39l-11 45v14l11 45H88l10-45V51Z" fill="url(#bevel)"/>
+              <path fill="url(#brass)" fill-rule="evenodd" d="M108 58Q59 2 26 24C-3 43 5 97 47 95Q72 95 108 58ZM87 58Q62 83 42 80C15 77 18 38 42 36Q61 33 87 58Z"/>
+              <rect x="146" y="41" height="34" width="10" rx="4" fill="url(#bevel)"/><rect x="161" y="41" height="34" width="10" rx="4" fill="url(#bevel)"/><rect x="378" y="44" height="28" width="11" rx="4" fill="url(#bevel)"/>
+            </g>
+          </svg>
+        </button>
+        <div class="goods" hidden aria-label="Explore the four products">
+          <button type="button" aria-label="Rose Soap"></button>
+          <button type="button" aria-label="Vanilla Body Splash"></button>
+          <button type="button" aria-label="Vanilla Cream"></button>
+          <button type="button" aria-label="Sweet Almond &amp; Vanilla Oil"></button>
+        </div>
+      </div>
+      <div class="gift-actions">
+        <button type="button" id="unseal" class="primary gold">Unlock your box</button>
+        <form id="engrave" hidden>
+          <label for="recipient">Whose name belongs on the card?</label>
+          <input type="text" id="recipient" placeholder="First name" dir="auto" maxlength="24" autocomplete="off" required>
+          <button class="primary gold" type="submit">Reveal the key</button>
+        </form>
+        <div id="unlock-hint" hidden>
+          <p>Drag the key to the lock or tap the key.</p>
+          <button type="button" class="text-link" id="rename">Change name</button>
+        </div>
+        <div id="unboxed" hidden>
+          <p id="inspect-hint">Tap a product to explore it.</p>
+          <div class="product-info" aria-live="polite">
+            <h3 id="gift-item" tabindex="-1"></h3>
+            <p id="gift-detail"></p>
+          </div>
+          <a class="primary gold" target="_blank" rel="noopener noreferrer" href="https://nefertaribodycare.com/en/vanilla-package.html">Shop the collection</a>
+          <p class="store-note">This personalized box is a campaign concept. The store set has different packaging and contents.</p>
+          <button type="button" class="text-link" id="replay-gift">Open again</button>
+        </div>
+        <span class="visually-hidden" role="status" id="gift-message"></span>
+      </div>
+      <footer><button type="button" id="to-ritual">Back to my ritual</button><button class="again" id="again">Start again</button></footer>
+    </section>
+  </section>
+</main>
+</body>
+</html>
+

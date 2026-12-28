@@ -1,0 +1,51 @@
+#to-gift{margin:17px auto 0;padding:11px 4px;color:var(--teal);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;border-bottom:1px solid #b59361}
+#to-gift svg{color:#9f6428}
+.gift{grid-column:1/-1;align-self:start;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:100svh;text-align:center;background:radial-gradient(ellipse at 50% 35%,#124c49,#062826 62%,#031c1c);padding:clamp(32px,5vh,66px) 0 calc(24px + env(safe-area-inset-bottom));color:#fff7e8;}
+.gift header{padding:0 20px}
+.gift .eyebrow{font-size:.83rem;letter-spacing:.18em;color:#f3cb8e}
+.paper .gift h2{font-size:clamp(1.95rem,6.9vw,2.75rem);line-height:1.18;margin:10px auto 14px}
+#gift-intro,.store-note,#gift-detail{color:#f6e7ce;max-width:27em;margin:auto;text-wrap:pretty}
+.gift-stage{width:min(100%,750px);position:relative;aspect-ratio:1.5;overflow:hidden;isolation:isolate;margin:clamp(22px,4vh,36px) auto 24px;background:#7c4a29;box-shadow:0 14px 45px #00181488,0 0 0 1px #d2a462;user-select:none;-webkit-user-select:none}
+@media(min-width:740px) and (orientation:landscape){.gift-stage{width:clamp(460px,73svh,820px)}}
+.plate,.goods{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tray,.outside,.lining,.letter{opacity:0}
+.tray{clip-path:polygon(13.3% 37.8%,86.7% 37.8%,92% 82%,90% 89.2%,10% 89.2%,8% 82%)}
+.outside{clip-path:polygon(13% 32.5%,87% 32.5%,92% 82.5%,53% 82.5%,53% 88%,47% 88%,47% 82.5%,8% 82.5%);transform-origin:50% 37%}
+.lining{clip-path:polygon(12.1% 0,88% 0,88% 38%,12% 38%);transform-origin:50% 38%}
+.letter{clip-path:polygon(23% 70.5%,26% 24%,49% 7%,52% 7%,74% 24%,77% 70.5%);transform-origin:50% 47%}
+.gift[data-state=open] .tray,.gift[data-state=open] .lining,.gift[data-state=key] .letter{opacity:1}
+.gift[data-state=open] .tray{clip-path:none}
+#seal-hit{position:absolute;left:24%;width:52%;top:37%;height:34%;border-radius:6px}
+#lock{position:absolute;width:10%;aspect-ratio:1;left:45%;top:85%;border:2px solid #ffdc82;box-shadow:0 0 13px #ffbe61,inset 0 0 15px #ffbc4c;border-radius:50%;transform:translateY(-50%);opacity:0;pointer-events:none}
+.gift[data-state=key] #lock{opacity:1}
+#gift-key{position:absolute;left:33%;width:34%;top:56%;height:20%;display:grid;align-items:center;touch-action:none;cursor:grab;transform:translateY(-50%) rotate(-4deg);filter:drop-shadow(2px 4px 2px #42210990)}
+#gift-key svg{width:84%;margin:auto;pointer-events:none;overflow:visible}
+#gift-key:active{cursor:grabbing}
+.goods button{position:absolute;top:40%;height:37%;border-radius:9%;pointer-events:auto}
+.goods button:nth-child(1){left:16%;width:17%}
+.goods button:nth-child(2){left:35%;width:14%}
+.goods button:nth-child(3){left:50%;width:19%}
+.goods button:nth-child(4){left:71%;width:13%}
+.goods button:after{content:'+';display:grid;place-content:center;position:absolute;font:500 20px/1 Open,sans-serif;width:clamp(23px,5vw,30px);aspect-ratio:1;left:50%;bottom:0;transform:translate(-50%,50%);border-radius:50%;background:#fff3db;color:#0c403f;border:1px solid #dbb77d;box-shadow:0 1px 6px #1e1209bf}
+.goods button[aria-pressed=true]:after{content:'✓';font-size:16px;background:#0c5554;color:white}
+.goods button[aria-pressed=true]{outline:1px solid #ffd798;outline-offset:2px}
+.gift-actions{padding:0 21px;width:min(100%,500px)}
+.gift .primary{font-size:1rem;min-height:51px;width:min(100%,338px);letter-spacing:.016em}
+#recipient{cursor:text;display:block;padding:12px;background:#fff9ec;border:1px solid #d4b986;color:var(--ink);border-radius:4px;margin:14px auto 12px;width:min(100%,338px)}
+.text-link,.gift footer button{font-size:.94rem;text-decoration:underline;text-underline-offset:5px;padding:12px;color:#f9e7c5}
+#inspect-hint{font-size:.95rem;color:#f2d09c}
+.product-info{margin:13px 0 19px}
+.product-info h3{font:500 clamp(1.42rem,5vw,1.8rem)/1.17 Playfair,Georgia,serif;outline:0;margin:0 0 10px}
+.store-note{font-size:.84rem;line-height:1.55;margin-top:14px}
+.gift footer{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px}
+.gift footer button{margin:0}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+  .gift[data-state=key]:not(.turning) #lock{animation:beckon 1.6s infinite}
+  @keyframes beckon{50%{opacity:.66;transform:translateY(-50%) scale(1.19)}}
+}
+
+.gift.turning #rename{visibility:hidden}
+.gift.turning #unlock-hint p{font-size:0}
+.gift.turning #unlock-hint p:after{content:"Opening your box…";font-size:1rem}
+.gift .tray,.gift .lining,.gift .outside{backface-visibility:hidden}
